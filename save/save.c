@@ -56,7 +56,7 @@ int load_save(const char *filename){
 
     printf("pamparams");
     printf("%d %d \n", out_data.hero.hero_coords[0], out_data.hero.hero_coords[0]);
-    printf("%d %d \n", out_data.current_room);
+    printf("%d \n", out_data.current_room);
     Sleep(5000);
     
 

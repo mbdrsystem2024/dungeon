@@ -139,7 +139,7 @@ void draw_room(int quits[4], WORD color_wall, WORD color_door){
     for (int i = 1; i < ROOM_WIDTH+1; i++){
         draw_char(i,0,'-', color_wall);
         draw_char(i,ROOM_HEIGHT+1,'-', color_wall); 
-        if (door_width_idxs[i-1]==1){
+        if (door_sills.width[0] <= i-1 && i-1 < door_sills.width[1]){
             // i-1 тк мы начинаем с еденицы
             if (quits[0]!=0){
                 draw_char(i,ROOM_HEIGHT+1,'-', color_door); 
@@ -156,7 +156,7 @@ void draw_room(int quits[4], WORD color_wall, WORD color_door){
         draw_char(0,i,'|', color_wall);
         draw_char(ROOM_WIDTH+1,i,'|', color_wall); 
 
-        if (door_height_idxs[i-1]){
+        if (door_sills.height[0] <= i-1 && i-1 < door_sills.height[1]){
             // i-1 тк мы начинаем с еденицы
             if (quits[1]!=0){
                 draw_char(0,i,'|', color_door);

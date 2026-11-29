@@ -12,6 +12,13 @@
 #define NUM_TREASURES (1)
 
 
+
+
+typedef struct{
+    int height[2];
+    int width[2];
+}  Door_sills;
+
 typedef struct{// структура отвечающая за данные отдельной комнаты
     short int room_id;
     int outputs[4];
@@ -56,15 +63,17 @@ typedef struct{ // структура использующаяся в сохра
 } Save_struct;
 
 
+
+
 extern RoomDef rooms[NUM_ROOMS];
 extern EnemyDef enemies[NUM_ENEMIES];
 extern Hero hero;
 extern TreasureDef treasures[NUM_TREASURES];
 extern int current_room;
+extern Door_sills door_sills;
+
 
 void generate_door_idx(void);
 
-extern int door_height_idxs[ROOM_HEIGHT];
-extern int door_width_idxs[ROOM_WIDTH];
 
 #endif 

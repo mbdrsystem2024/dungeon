@@ -1,6 +1,7 @@
 #include "dataclasses.h"
-int door_height_idxs[ROOM_HEIGHT];
-int door_width_idxs[ROOM_WIDTH];
+
+
+Door_sills door_sills;
 int current_room;
 
 /*
@@ -38,7 +39,7 @@ Hero hero = {0,0, 0,0, 0,0, {0,0}};
 
 
 EnemyDef enemies[] = {
-    {0,0,0}, // враг заглушка 
+    {0,0,0,0}, // враг заглушка 
 };
 TreasureDef treasures[] = {
     {0,0,0,0} //сокровище заглушка
@@ -47,19 +48,18 @@ TreasureDef treasures[] = {
 
 
 void generate_door_idx(void){
-    for (int i = 0; i < ROOM_HEIGHT; i++){
-        if ((i > ROOM_HEIGHT / 3 - 1) && (i < ROOM_HEIGHT - ROOM_HEIGHT / 3)){
-            door_height_idxs[i] = 1;
+    door_sills = (Door_sills){
+        .height = {
+            ROOM_HEIGHT / 3,
+            ROOM_HEIGHT - ROOM_HEIGHT / 3
+        },
+        .width = {
+            ROOM_WIDTH / 3,
+            ROOM_WIDTH - ROOM_WIDTH / 3
         }
-        // printf("%d", (i > ROOM_HEIGHT / 3 - 1) && (i < ROOM_HEIGHT - ROOM_HEIGHT / 3));
-    }
+    };
+    // printf("%d", (i > ROOM_HEIGHT / 3 - 1) && (i < ROOM_HEIGHT - ROOM_HEIGHT / 3));
     // printf("\n");
-    for (int i = 0; i < ROOM_WIDTH; i++){
-        if ((i > ROOM_WIDTH / 3 - 1) && (i < ROOM_WIDTH - ROOM_WIDTH / 3)){
-            door_width_idxs[i] = 1;
-        }
-        // printf("%d", ((i > ROOM_WIDTH / 3 -1) && (i < ROOM_WIDTH - ROOM_WIDTH / 3)));
-    }
+    // printf("%d", ((i > ROOM_WIDTH / 3 -1) && (i < ROOM_WIDTH - ROOM_WIDTH / 3)));
     // printf("\n");
-
 }
