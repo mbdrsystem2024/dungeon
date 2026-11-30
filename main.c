@@ -3,10 +3,11 @@
 
 
 int main() {
+    
     // стартуем с 0
 
     int menu_choice;
-
+    srand((unsigned int)time(NULL)); // генератор для кубика
 
 
     generate_door_idx(); // генерируем массивы вида [0,0,0,1,1,1,0,0,0] для дверей

@@ -18,6 +18,9 @@ int play_dungeon(void){
         if (door!=-1 && rooms[current_room].outputs[door]!= 0){
             current_room = rooms[current_room].outputs[door];
         }
+        if (rooms[current_room].enemy_id != 0){
+            play_combat(rooms[current_room].enemy_id);
+        }
 
         // printf("%d     %d",hero_coords_x, hero_coords_y);
         if (is_esc){

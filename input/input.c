@@ -51,3 +51,17 @@ int process_menu(int *curret_choice_idx, int points_num){
 
     return is_choice_made;
 }
+
+
+int process_combat(void){
+    int is_move_made = 0;
+
+    if (GetAsyncKeyState(VK_RETURN) & 0x8000) {
+        is_move_made = 1;
+    }
+
+    Sleep(100);
+
+    return is_move_made;
+
+}

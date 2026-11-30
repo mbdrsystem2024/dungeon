@@ -20,6 +20,7 @@ void render_room(render_input_def coords);
 void init_console(void);
 void draw_menu(int curret_choice_idx);
 void draw_pause_menu(int curret_choice_idx);
+void render_combat(short int die_value, short int total_moster_health, short int current_mosdter_health);
 
 
 #endif 

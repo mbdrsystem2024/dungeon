@@ -8,7 +8,8 @@ SRC = main.c \
       validation/validation.c \
       menu/menu.c \
       dungeon/dungeon.c \
-      save/save.c
+      save/save.c \
+      combat/combat.c 
 
 HEADERS = $(wildcard *.h */*.h)
 

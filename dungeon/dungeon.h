@@ -7,6 +7,7 @@
 #include "../dataclasses/dataclasses.h"
 #include "../menu/menu.h"
 #include "../save/save.h"
+#include "../combat/combat.h"
 
 int play_dungeon();
 

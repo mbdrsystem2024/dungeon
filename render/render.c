@@ -190,3 +190,84 @@ void render_room(render_input_def coords){
 }
 
 
+void draw_scale(int x, int y, int scale_len, int current_value, int total_value){
+    if (current_value == 0){
+        for (int i = 0; i < scale_len; i++)
+            {
+                draw_char(x+i, y, ' ', BACKGROUND_RED);
+            }
+    }
+     
+    else{
+        for (int i = 0; i < scale_len; i++){
+            if (i < (current_value*scale_len)/total_value){
+                draw_char(x+i, y, ' ', BACKGROUND_GREEN);
+            }
+            else{
+                draw_char(x+i, y, ' ', BACKGROUND_RED);
+            }
+        }
+    }
+}
+
+void render_combat(short int die_value, short int total_monster_health, short int current_monster_health){
+    int separator_y = SCREEN_HEIGHT / 2; 
+    WORD color_outline = FOREGROUND_GREEN;
+    int health_scale_len = 10;
+
+
+    clear_buffer(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
+
+    draw_char(SCREEN_WIDTH/2, separator_y/2 + 1, '@', FOREGROUND_RED); // ну типа враг
+    draw_char(SCREEN_WIDTH/2, separator_y/2 - 1, '&', FOREGROUND_INTENSITY); // ну типа я
+
+
+    for (int i = 1; i < SCREEN_WIDTH; i++){
+        draw_char(i,0,'-', color_outline);
+        draw_char(i,SCREEN_HEIGHT-1,'-', color_outline);
+    }
+    for (int i = 1; i < SCREEN_HEIGHT; i++){
+        draw_char(0,i,'|', color_outline);
+        draw_char(SCREEN_WIDTH-1,i,'|', color_outline);
+    }
+
+    for (int i = 1; i < SCREEN_WIDTH; i++){
+        draw_char(i,separator_y,'-', color_outline);
+    }
+
+    draw_char(0, 0,'+', color_outline);
+    draw_char(0,SCREEN_HEIGHT-1, '+', color_outline);
+    draw_char(SCREEN_WIDTH-1, 0,'+', color_outline);
+    draw_char(SCREEN_WIDTH-1, SCREEN_HEIGHT-1,'+', color_outline);
+
+    draw_char(0, separator_y,'+', color_outline);
+    draw_char(SCREEN_WIDTH-1, separator_y,'+', color_outline);
+
+
+
+
+
+    draw_string(1, separator_y + 2, "ENEMY", FOREGROUND_INTENSITY);
+
+    draw_string(1, separator_y + 4, "HERO", FOREGROUND_INTENSITY);
+
+    draw_scale(8, separator_y + 2, health_scale_len, current_monster_health, total_monster_health);
+
+    draw_scale(8, separator_y + 4, health_scale_len, hero.curret_health, hero.health);
+
+    // Кубик в правом нижнем углу; до броска показываем прочерк.
+    int die_x = SCREEN_WIDTH - 11;
+    int die_y = separator_y + 2;
+    char die_char = (die_value >= 1 && die_value <= 6) ? '0' + die_value : '-';
+
+    draw_string(die_x, die_y,     "  +-----+", color_outline);
+    draw_string(die_x, die_y + 1, " /     /|", color_outline);
+    draw_string(die_x, die_y + 2, "+-----+ |", color_outline);
+    draw_string(die_x, die_y + 3, "|     |/", color_outline);
+    draw_string(die_x, die_y + 4, "+-----+", color_outline);
+    draw_char(die_x + 3, die_y + 3, die_char, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
+
+    render_buffer(hConsole);
+
+}
+

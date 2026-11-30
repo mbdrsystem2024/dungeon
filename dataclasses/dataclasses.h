@@ -8,7 +8,7 @@
 #define ROOM_WIDTH (15)
 
 #define NUM_ROOMS (15)
-#define NUM_ENEMIES (1)
+#define NUM_ENEMIES (2)
 #define NUM_TREASURES (1)
 
 
