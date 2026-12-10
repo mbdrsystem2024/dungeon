@@ -9,7 +9,10 @@ SRC = main.c \
       menu/menu.c \
       dungeon/dungeon.c \
       save/save.c \
-      combat/combat.c 
+      combat/combat.c \
+      enemies/enimies.c \
+      treasures/treasures.c \
+      hero/hero.c
 
 HEADERS = $(wildcard *.h */*.h)
 

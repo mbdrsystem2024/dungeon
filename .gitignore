@@ -1,9 +1,2 @@
-.venv/
-.tools/
-__pycache__/
-*.pyc
-.pytest_cache/
-artifacts/mct_colab.zip
-artifacts/trial/
-artifacts/mct_demo_build.zip
 call.txt
+примечания.txt
